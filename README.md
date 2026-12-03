@@ -96,8 +96,8 @@ O MongoDB armazena os dados como documentos, que são objetos semelhantes a JSON
 
 ### Screenshots
 
-![Aba Início](docs/screenshots/inicio.png)
-![Aba Catálogo](docs/screenshots/catalogo.png)
+![Aba Início](docs/screenshots/inicioFinal.png)
+![Aba Catálogo](docs/screenshots/catalogoFinal.png)
 
 ## Requisitos
 
