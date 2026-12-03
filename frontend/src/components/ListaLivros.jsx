@@ -1,6 +1,6 @@
 import CartaoLivro from './CartaoLivro'
 
-function ListaLivros({ livros, onEditar, onExcluir }) {
+function ListaLivros({ livros, onEditar, onExcluir, onAvaliar }) {
   return (
     <div className="lista">
       {livros.map((livro) => (
@@ -9,6 +9,7 @@ function ListaLivros({ livros, onEditar, onExcluir }) {
           livro={livro}
           onEditar={onEditar}
           onExcluir={onExcluir}
+          onAvaliar={onAvaliar}
         />
       ))}
     </div>
