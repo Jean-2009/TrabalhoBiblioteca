@@ -8,6 +8,7 @@ import FormularioLivro from './components/FormularioLivro'
 import BuscaLivros from './components/BuscaLivros'
 import ListaLivros from './components/ListaLivros'
 import { filtrarLivros } from './utils/filtrarLivros'
+import JanelaAvaliacoes from './components/JanelaAvaliacoes'
 
 function App() {
   const [aba, setAba] = useState('inicio')
@@ -17,6 +18,7 @@ function App() {
   const [editando, setEditando] = useState(null)
   const [erroAcao, setErroAcao] = useState(null)
   const [busca, setBusca] = useState('')
+  const [livroAvaliando, setLivroAvaliando] = useState(null)
 
   useEffect(() => {
     const controle = new AbortController()
@@ -118,12 +120,20 @@ function App() {
                   livros={livrosFiltrados}
                   onEditar={iniciarEdicao}
                   onExcluir={excluir}
+                  onAvaliar={setLivroAvaliando}
                 />
               )}
             </section>
           </div>
         )}
       </main>
+
+      {livroAvaliando && (
+        <JanelaAvaliacoes
+          livro={livroAvaliando}
+          onFechar={() => setLivroAvaliando(null)}
+        />
+      )}
 
       <Rodape />
     </>
