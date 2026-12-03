@@ -146,7 +146,7 @@ Flow of a request: `route -> controller -> service -> model -> MongoDB`. Errors 
 - **emprestimos:** loans linking a reader and a copy (status: `ativo` or `devolvido`)
 - **avaliacoes:** ratings of a book by a reader (grade from 1 to 5 and comment)
 
-Full CRUD: livros, exemplares and leitores. A book can have many copies, a copy can have many loans, and a reader can have many loans and ratings. A loan is for a specific copy, but availability and ratings belong to the book.
+Full CRUD: livros, exemplares, leitores and avaliacoes (a rating is created and listed under its book, and edited, deleted and searched under `/avaliacoes`). A book can have many copies, a copy can have many loans, and a reader can have many loans and ratings. A loan is for a specific copy, but availability and ratings belong to the book.
 
 All ids are MongoDB ObjectId strings.
 
@@ -164,6 +164,15 @@ All ids are MongoDB ObjectId strings.
 | GET | `/livros/:id/disponibilidade` | Total and available copies |
 | POST | `/livros/:id/avaliacoes` | Rate a book (`leitorId`, `nota` from 1 to 5, optional `comentario`) |
 | GET | `/livros/:id/avaliacoes` | List the ratings of a book with the total and the average grade |
+
+### Avaliacoes
+
+| Method | Route | Description |
+|---|---|---|
+| GET | `/avaliacoes` | List ratings (filters `?livroId=`, `?leitorId=`, `?nota=`) |
+| GET | `/avaliacoes/:id` | Get a rating |
+| PUT | `/avaliacoes/:id` | Update `nota` (1 to 5) and `comentario` |
+| DELETE | `/avaliacoes/:id` | Delete a rating |
 
 ### Exemplares
 
@@ -224,7 +233,7 @@ Example response of `PATCH /emprestimos/:id/devolucao` for a loan returned 4 day
 1. **Loan limit by profile:** students can have up to 3 active loans (7 days) and teachers up to 5 (15 days). Example: a student with 3 active loans trying to borrow a fourth gets `409`.
 2. **Block by overdue loan and fine:** a reader with an overdue loan cannot borrow new books nor renew. The fine is R$ 0.50 per day of delay (any started day counts) and is calculated on return. Example: a book returned 3.5 days after the due date counts 4 days and generates a fine of R$ 2.00.
 3. **Renewal:** extends the due date by the period of the reader profile (7 days for students, 15 for teachers). It is blocked for readers with overdue loans (`403`) and limited to 1 renewal per loan (`409`).
-4. **Ratings:** only a reader who already returned a copy of the book can rate it (`403`), each reader rates each book only once (`409`) and the grade must be an integer from 1 to 5 (`400`).
+4. **Ratings:** only a reader who already returned a copy of the book can rate it (`403`), each reader rates each book only once (`409`) and the grade must be an integer from 1 to 5 (`400`). A rating can be edited (grade and comment) or deleted. After a deletion, the reader can rate the book again.
 5. **Book versus copy:** the loan is for a specific copy, but availability and ratings belong to the book. A copy can only be borrowed when its state is `disponivel`.
 
 ## Error format and status codes
