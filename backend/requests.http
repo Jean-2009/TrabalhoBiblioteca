@@ -56,6 +56,7 @@ PATCH {{base}}/emprestimos/{{emprestimo.response.body._id}}/devolucao
 PATCH {{base}}/emprestimos/{{emprestimo.response.body._id}}/devolucao
 
 ### Rate the book
+# @name avaliacao
 POST {{base}}/livros/{{livro.response.body._id}}/avaliacoes
 Content-Type: application/json
 
@@ -108,3 +109,39 @@ Content-Type: application/json
 
 ### Delete book that has copies (expected 409)
 DELETE {{base}}/livros/{{livro.response.body._id}}
+
+### List all ratings
+GET {{base}}/avaliacoes
+
+### List ratings filtered by grade
+GET {{base}}/avaliacoes?nota=5
+
+### List ratings with invalid grade filter (expected 400)
+GET {{base}}/avaliacoes?nota=9
+
+### Get rating by id
+GET {{base}}/avaliacoes/{{avaliacao.response.body._id}}
+
+### Update rating
+PUT {{base}}/avaliacoes/{{avaliacao.response.body._id}}
+Content-Type: application/json
+
+{ "nota": 4, "comentario": "Good book, updated" }
+
+### Update rating with invalid grade (expected 400)
+PUT {{base}}/avaliacoes/{{avaliacao.response.body._id}}
+Content-Type: application/json
+
+{ "nota": 0 }
+
+### Update rating that does not exist (expected 404)
+PUT {{base}}/avaliacoes/000000000000000000000000
+Content-Type: application/json
+
+{ "nota": 3 }
+
+### Delete rating
+DELETE {{base}}/avaliacoes/{{avaliacao.response.body._id}}
+
+### Delete rating again (expected 404)
+DELETE {{base}}/avaliacoes/{{avaliacao.response.body._id}}

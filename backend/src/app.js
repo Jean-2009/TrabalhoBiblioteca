@@ -6,10 +6,10 @@ import exemplaresRoutes from './routes/exemplares.routes.js';
 import leitoresRoutes from './routes/leitores.routes.js';
 import emprestimosRoutes from './routes/emprestimos.routes.js';
 import cors from 'cors';
+import avaliacoesRoutes from './routes/avaliacoes.routes.js';
 
 const app = express();
 app.use(cors());
-
 app.use(express.json());
 app.use(logger);
 app.use(errorHandler);
@@ -21,8 +21,8 @@ app.use('/livros', livrosRoutes);
 app.use('/exemplares', exemplaresRoutes);
 app.use('/leitores', leitoresRoutes);
 app.use('/emprestimos', emprestimosRoutes);
+app.use('/avaliacoes', avaliacoesRoutes);
 
-// generic 404: must be the last route handler
 app.use((req, res) => {
   res.status(404).json({ erro: 'Rota não encontrada' });
 });
