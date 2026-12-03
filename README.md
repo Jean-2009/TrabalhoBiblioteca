@@ -85,8 +85,8 @@ MongoDB stores data as documents, which are JSON-like objects: the one above is 
 
 ### Screenshots
 
-![Home tab](docs/screenshots/inicio.png)
-![Catalog tab](docs/screenshots/catalogo.png)
+![Home tab](docs/screenshots/inicioFinal.png)
+![Catalog tab](docs/screenshots/catalogoFinal.png)
 
 ## Requirements
 
