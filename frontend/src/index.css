@@ -1,46 +1,33 @@
+/* ===== 1. Variáveis: as cores ficam num só lugar ===== */
 :root {
-  color-scheme: dark;
-  --mogno: #2c1a12;
-  --fundo: #1d110b;
-  --madeira: #3a2418;
-  --sepia: #6b4a2f;
-  --musgo: #1e2b22;
-  --latao: #c5a059;
-  --latao2: #dcc088;
-  --perg: #e8dcc4;
-  --perg2: #bfb094;
-  --tinta: #2c1a12;
-  --vinho: #e8a090;
-  --vela: 0 0 22px rgba(255, 170, 60, 0.32);
-  --t: 'Cinzel', Georgia, serif;
-  --c: 'Lora', Georgia, serif;
-  --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fundo: #2c1a12;
+  --painel: #1e2b22;
+  --dourado: #c5a059;
+  --texto: #e8dcc4;
+  --texto-suave: #bfb094;
+  --erro: #e8a090;
+  --papel: #e8dcc4;
+  --tinta: #4a2b17;
 }
 
+/* ===== 2. Base da página ===== */
 * {
-  box-sizing: border-box;
+  box-sizing: border-box; /* padding e borda entram na largura do elemento */
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  color: var(--perg);
-  font: 400 1.05rem/1.65 var(--c);
-  background: var(--papel),
-    radial-gradient(ellipse 70% 40% at 50% 0, rgba(255, 176, 72, 0.15), transparent 70%),
-    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 11px, rgba(232, 220, 196, 0.02) 11px 12px, transparent 12px 27px),
-    var(--mogno);
-  background-attachment: fixed;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--t);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
+  color: var(--dourado);
 }
 
 p {
@@ -48,520 +35,347 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--latao2);
-  outline-offset: 3px;
+  outline: 2px solid var(--dourado); /* contorno ao navegar com a tecla Tab */
+  outline-offset: 2px;
 }
 
-::selection {
-  background: var(--latao);
-  color: var(--mogno);
-}
-
-.topo {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0.7rem max(1rem, calc((100% - 72rem) / 2));
-  background: var(--musgo);
-  border-bottom: 5px double var(--latao);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-}
-
-.marca {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--latao2);
-  font: 700 1.35rem var(--t);
-  letter-spacing: 0.08em;
-  text-align: left;
-}
-
-.marca small {
-  display: block;
-  color: var(--perg2);
-  font: italic 400 0.8rem var(--c);
-  letter-spacing: 0;
-}
-
-.coruja {
-  flex: none;
-  width: 2.6rem;
-  height: 2.6rem;
-}
-
-.abas {
-  display: flex;
-  gap: 0.25rem;
-  margin-left: auto;
-  overflow-x: auto;
-}
-
-.abas button {
-  padding: 0.5rem 0.9rem;
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  color: var(--perg);
-  font-size: 0.9rem;
-}
-
-.abas button:hover {
-  background: none;
-  box-shadow: none;
-  color: var(--latao2);
-  text-shadow: var(--vela);
-}
-
-.abas button[aria-current] {
-  border-bottom-color: var(--latao);
-  color: var(--latao2);
-}
-
+/* ===== 3. Botões ===== */
 button {
-  padding: 0.55rem 1.1rem;
+  padding: 0.5rem 1rem;
   background: transparent;
-  color: var(--latao2);
-  border: 1px solid var(--latao);
+  color: var(--dourado);
+  border: 1px solid var(--dourado);
   border-radius: 4px;
-  font: 700 0.9rem var(--t);
-  letter-spacing: 0.06em;
+  font: inherit;
   cursor: pointer;
-  transition: background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
 }
 
 button:hover {
   background: rgba(197, 160, 89, 0.15);
-  box-shadow: var(--vela);
 }
 
 button:disabled {
-  opacity: 0.55;
-  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
+/* botão principal: preenchido de dourado */
 .cheio,
 form button[type='submit'] {
-  background: linear-gradient(180deg, #d4b06a, #b08a45);
-  border-color: #8f6f35;
-  color: var(--mogno);
+  background: var(--dourado);
+  color: var(--fundo);
+  font-weight: bold;
 }
 
 .cheio:hover,
 form button[type='submit']:hover {
-  background: linear-gradient(180deg, #e0be7c, #bd9650);
+  background: #dcc088;
 }
 
 form button + button {
-  margin-left: 0.6rem;
+  margin-left: 0.5rem;
+}
+
+/* ===== 4. Campos do formulário ===== */
+.campo {
+  margin-bottom: 1rem;
 }
 
 label {
   display: block;
   margin-bottom: 0.25rem;
-  color: var(--latao2);
-  font-size: 0.95rem;
-  font-style: italic;
 }
 
 input {
   width: 100%;
-  padding: 0.65rem 0.8rem;
-  background: var(--fundo);
-  color: var(--perg);
-  border: 1px solid var(--sepia);
+  padding: 0.5rem;
+  background: #1a100b;
+  color: var(--texto);
+  border: 1px solid #6b4a2f;
   border-radius: 4px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
   font: inherit;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-input::placeholder {
-  color: var(--perg2);
-  font-style: italic;
-  opacity: 0.7;
+/* ===== 5. Cabeçalho (região 1) ===== */
+.topo {
+  display: flex; /* marca e abas lado a lado */
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--painel);
+  border-bottom: 3px double var(--dourado);
 }
 
-input:hover {
-  border-color: var(--latao);
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: left;
 }
 
-input:focus-visible {
-  border-color: var(--latao);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), var(--vela);
+.marca:hover {
+  background: none;
 }
 
-.campo {
-  margin-bottom: 1rem;
+.marca small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: normal;
 }
 
+.coruja {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.abas {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto; /* empurra as abas para a direita */
+}
+
+.abas button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--texto);
+}
+
+.abas button:hover {
+  background: none;
+  color: var(--dourado);
+}
+
+.abas button[aria-current] {
+  border-bottom-color: var(--dourado); /* destaca a aba aberta */
+  color: var(--dourado);
+}
+
+/* ===== 6. Conteúdo das páginas ===== */
 .aba {
-  max-width: 72rem;
+  max-width: 70rem; /* limita a largura e centraliza */
   margin: 0 auto;
-  padding: 2rem 1rem 3.5rem;
+  padding: 2rem 1rem;
 }
 
 .titulo {
-  margin-bottom: 1.2rem;
+  margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  color: var(--latao);
-  font-size: 1.6rem;
-  border-bottom: 4px double rgba(197, 160, 89, 0.45);
+  border-bottom: 3px double var(--dourado);
 }
 
 .lead {
-  max-width: 62ch;
   margin-bottom: 1.5rem;
-  color: var(--perg2);
+  color: var(--texto-suave);
   font-style: italic;
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 2.5rem;
-  align-items: center;
-  padding: 1rem 0 2.8rem;
+  max-width: 40rem;
+  margin: 3rem auto;
+  text-align: center;
 }
 
 .hero h1 {
   margin-bottom: 1rem;
-  color: var(--latao2);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  text-shadow: 0 0 16px rgba(255, 170, 60, 0.3);
+  font-size: 2.5rem;
 }
 
-.hero p {
-  max-width: 46ch;
+.hero .acoes {
+  justify-content: center;
 }
 
 .acoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
-.moldura {
-  justify-self: center;
-  width: min(100%, 22rem);
-  overflow: hidden;
-  background: var(--fundo);
-  border-radius: 11rem 11rem 4px 4px;
-  box-shadow: 0 0 0 3px var(--latao), 0 0 0 7px var(--mogno), 0 0 0 9px var(--latao),
-    0 18px 40px rgba(0, 0, 0, 0.6), var(--vela);
-}
-
-.moldura svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.chama {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: vela 2.6s ease-in-out infinite;
-}
-
-.halo {
-  animation: brilho 2.6s ease-in-out infinite;
-}
-
-@keyframes vela {
-  50% {
-    transform: scale(0.9, 1.1) rotate(2deg);
-  }
-}
-
-@keyframes brilho {
-  50% {
-    opacity: 0.7;
-  }
-}
-
-.tres {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.25rem;
-}
-
+/* grade de cartões que se ajusta à largura da tela */
 .duas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
 }
 
+/* cartão cor de pergaminho */
 .papel {
-  padding: 1.4rem;
-  background: var(--papel), linear-gradient(160deg, #efe4cd, #e0d0b0);
-  border: 1px solid #b79a62;
-  border-radius: 3px;
-  box-shadow: inset 0 0 40px rgba(120, 80, 30, 0.25), 0 8px 20px rgba(0, 0, 0, 0.5);
-  color: var(--tinta);
+  padding: 1.25rem;
+  background: var(--papel);
+  color: var(--fundo);
+  border-radius: 4px;
 }
 
 .papel h3 {
-  margin-bottom: 0.4rem;
-  color: #4a2b17;
-  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--tinta);
 }
 
 .papel ul {
-  margin: 0.6rem 0 0;
+  margin: 0.5rem 0 0;
   padding-left: 1.1rem;
 }
 
 .papel button {
-  margin-top: 0.9rem;
-  border-color: #7a5a2c;
-  color: #4a2b17;
+  margin-top: 0.75rem;
+  color: var(--tinta);
+  border-color: var(--tinta);
 }
 
 .papel button:hover {
   background: rgba(74, 43, 23, 0.1);
-  box-shadow: none;
-}
-
-.ico {
-  width: 2.2rem;
-  height: 2.2rem;
-  margin-bottom: 0.5rem;
-  fill: none;
-  stroke: #7a5a2c;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .passos {
-  counter-reset: p;
-  display: grid;
-  gap: 1rem;
   margin: 1.5rem 0;
-  padding: 0;
-  list-style: none;
+  padding-left: 1.5rem;
 }
 
 .passos li {
-  counter-increment: p;
-  position: relative;
-  padding: 0.3rem 0 0.3rem 3.4rem;
-}
-
-.passos li::before {
-  content: counter(p);
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--musgo);
-  border: 2px double var(--latao);
-  border-radius: 50%;
-  color: var(--latao2);
-  font: 700 1rem var(--t);
+  margin-bottom: 0.75rem;
 }
 
 .nota {
   margin-top: 1.5rem;
-  padding: 1rem 1.2rem;
-  background: var(--musgo);
-  border: 4px double var(--latao);
-  border-radius: 6px;
+  padding: 1rem;
+  background: var(--painel);
+  border: 3px double var(--dourado);
 }
 
-.rodape {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem 1.5rem;
-  padding: 1.6rem 1rem;
-  background: var(--musgo);
-  border-top: 5px double var(--latao);
-  color: var(--perg2);
-  font-size: 0.95rem;
-  font-style: italic;
-  text-align: center;
-}
-
-.rodape .coruja {
-  width: 3.2rem;
-  height: 3.2rem;
-}
-
+/* ===== 7. Catálogo: formulário (região 2) e lista (região 3) ===== */
 .catalogo {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
+  grid-template-columns: 1fr; /* celular: uma coluna */
+  gap: 1.5rem;
   align-items: start;
 }
 
-.catalogo > section {
-  min-width: 0;
-}
-
 .painel {
-  padding: 1.4rem;
-  background: var(--madeira);
-  border: 4px double var(--latao);
+  padding: 1.25rem;
+  background: var(--painel);
+  border: 3px double var(--dourado);
   border-radius: 6px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(0, 0, 0, 0.35);
 }
 
 .painel h2 {
   margin-bottom: 1rem;
-  padding-bottom: 0.4rem;
-  color: var(--latao);
   font-size: 1.3rem;
-  border-bottom: 4px double rgba(197, 160, 89, 0.45);
 }
 
 .lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
-  gap: 1.6rem 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
 }
 
 .cartao {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 1.2rem 1.1rem 1.1rem 2.5rem;
-  background: var(--papel), var(--musgo);
-  border: 4px double var(--latao);
-  border-radius: 4px 8px 8px 4px;
-  box-shadow: inset 16px 0 14px -12px rgba(0, 0, 0, 0.6), 0 6px 16px rgba(0, 0, 0, 0.5);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.cartao::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 1.2rem;
-  background: linear-gradient(transparent 12%, var(--latao) 12% 14%, transparent 14% 86%, var(--latao) 86% 88%, transparent 88%),
-    linear-gradient(90deg, #0f1712, #24362b);
-  border-right: 2px solid var(--latao);
-}
-
-.cartao:hover {
-  border-color: var(--latao2);
-  box-shadow: inset 16px 0 14px -12px rgba(0, 0, 0, 0.6), 0 6px 16px rgba(0, 0, 0, 0.5), var(--vela);
+  position: relative; /* referência para o selo */
+  padding: 1rem;
+  background: var(--painel);
+  border: 1px solid var(--dourado);
+  border-left: 8px solid var(--dourado); /* faixa lateral, como a lombada */
+  border-radius: 4px;
 }
 
 .cartao h3 {
+  margin-bottom: 0.25rem;
   padding-right: 3rem;
-  color: var(--latao2);
-  font-size: 1.05rem;
 }
 
-.cartao p + p {
-  color: var(--perg2);
-  font-size: 0.95rem;
-  font-style: italic;
+.cartao p {
+  color: var(--texto-suave);
 }
 
-.selo {
-  position: absolute;
-  top: -0.7rem;
-  right: 0.8rem;
-  display: grid;
-  place-content: center;
-  width: 3rem;
-  height: 3rem;
-  background: radial-gradient(circle at 35% 30%, #b84545, #8e2a2a 60%, #5e1818);
-  border-radius: 50% 46% 52% 48%;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6), inset 0 0 0 3px rgba(0, 0, 0, 0.18);
-  color: var(--perg);
-  font: 700 1.25rem/1 var(--t);
+.cartao:hover {
+  box-shadow: 0 0 12px rgba(255, 170, 60, 0.35); /* brilho âmbar */
 }
 
 .cartao .acoes {
-  margin-top: 0.8rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid rgba(197, 160, 89, 0.3);
+  margin-top: 0.75rem;
 }
 
 .cartao .acoes button {
-  padding: 0.3rem 0.75rem;
-  font-size: 0.8rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
 }
 
 .cartao .acoes button:last-child {
-  border-color: #8a4b40;
-  color: var(--vinho);
+  color: var(--erro);
+  border-color: var(--erro);
 }
 
-.cartao .acoes button:last-child:hover {
-  background: rgba(232, 160, 144, 0.12);
-  box-shadow: 0 0 14px rgba(232, 120, 96, 0.25);
+/* selo vermelho com a inicial do livro */
+.selo {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #8e2a2a;
+  color: var(--texto);
+  border-radius: 50%;
+  font-weight: bold;
 }
 
+/* ===== 8. Mensagens ===== */
 .estado {
-  color: var(--perg2);
+  color: var(--texto-suave);
   font-style: italic;
 }
 
 .erro,
 [role='alert'] {
-  margin: 0.8rem 0;
+  margin: 0.75rem 0;
   padding: 0.5rem 0.75rem;
-  background: rgba(120, 40, 30, 0.25);
-  border-left: 3px solid var(--vinho);
-  border-radius: 0 4px 4px 0;
-  color: var(--vinho);
-  font-weight: 600;
+  background: rgba(232, 160, 144, 0.1);
+  border-left: 3px solid var(--erro);
+  color: var(--erro);
 }
 
+/* ===== 9. Rodapé ===== */
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+  background: var(--painel);
+  border-top: 3px double var(--dourado);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.rodape .coruja {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* ===== 10. Telas grandes: formulário ao lado da lista ===== */
 @media (min-width: 52rem) {
   .catalogo {
     grid-template-columns: 22rem 1fr;
   }
-
-  .painel {
-    position: sticky;
-    top: 5.5rem;
-  }
 }
 
+/* ===== 11. Telas pequenas: tudo em uma coluna ===== */
 @media (max-width: 48rem) {
-  .hero {
-    grid-template-columns: 1fr;
-  }
-
-  .moldura {
-    order: -1;
-    width: min(100%, 16rem);
-    border-radius: 8rem 8rem 4px 4px;
-  }
-
   .topo {
     flex-wrap: wrap;
-    gap: 0.6rem 1rem;
   }
 
   .abas {
-    order: 3;
     width: 100%;
     margin-left: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
   }
 }
