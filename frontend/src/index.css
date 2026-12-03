@@ -363,14 +363,86 @@ textarea {
   height: 2.5rem;
 }
 
-/* ===== 10. Telas grandes: formulário ao lado da lista ===== */
+/* ===== 10. Janela de avaliações ===== */
+.fundo-janela {
+  position: fixed; /* cobre a tela inteira, por cima da página */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10;
+}
+
+.janela {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 90vh;
+  overflow-y: auto; /* rola dentro da janela se o conteúdo for grande */
+  padding: 1.25rem;
+  background: var(--painel);
+  border: 3px double var(--dourado);
+  border-radius: 6px;
+}
+
+.janela-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.janela h3 {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.media {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+.filtro {
+  max-width: 14rem;
+}
+
+.avaliacao {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--dourado);
+  border-left: 8px solid var(--dourado);
+  border-radius: 4px;
+}
+
+.avaliacao p {
+  color: var(--texto-suave);
+}
+
+.avaliacao .acoes {
+  margin-top: 0.5rem;
+}
+
+.avaliacao .acoes button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.avaliacao .acoes button:last-child {
+  color: var(--erro);
+  border-color: var(--erro);
+}
+
+/* ===== 11. Telas grandes: formulário ao lado da lista ===== */
 @media (min-width: 52rem) {
   .catalogo {
     grid-template-columns: 22rem 1fr;
   }
 }
 
-/* ===== 11. Telas pequenas: tudo em uma coluna ===== */
+/* ===== 12. Telas pequenas: tudo em uma coluna ===== */
 @media (max-width: 48rem) {
   .topo {
     flex-wrap: wrap;
