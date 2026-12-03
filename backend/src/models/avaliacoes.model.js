@@ -19,3 +19,22 @@ export async function buscarPorId(id) {
   }
   return colecao().findOne({ _id: new ObjectId(id) });
 }
+
+export async function atualizar(id, dados) {
+  if (!ObjectId.isValid(id)) {
+    return null;
+  }
+  return colecao().findOneAndUpdate(
+    { _id: new ObjectId(id) },
+    { $set: dados },
+    { returnDocument: 'after' }
+  );
+}
+
+export async function remover(id) {
+  if (!ObjectId.isValid(id)) {
+    return false;
+  }
+  const resultado = await colecao().deleteOne({ _id: new ObjectId(id) });
+  return resultado.deletedCount > 0;
+}
